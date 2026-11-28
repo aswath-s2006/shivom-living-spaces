@@ -10,8 +10,6 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
-from pathlib import Path
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -32,9 +30,10 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() == 'true'
 # SECURITY WARNING: don't run with debug turned on in production!
 
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
-
-
+ALLOWED_HOSTS = ['aswath.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = [
+    'https://aswath.pythonanywhere.com',
+]
 # Application definition
 
 INSTALLED_APPS = [

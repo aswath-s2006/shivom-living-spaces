@@ -30,7 +30,9 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() == 'true'
 # SECURITY WARNING: don't run with debug turned on in production!
 
 
-ALLOWED_HOSTS = ['aswath.pythonanywhere.com']
+ALLOWED_HOSTS = ['aswath.pythonanywhere.com',
+    'localhost',
+    '127.0.0.1',]
 CSRF_TRUSTED_ORIGINS = [
     'https://aswath.pythonanywhere.com',
 ]

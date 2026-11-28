@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+
+{% block title %}Login | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Welcome Back</span>
+      <h1 class="section-title">Login</h1>
+      <p class="section-desc">Log in to your Shivom Living Spaces account.</p>
+    </div>
+
+    <div class="enquiry-card-wrapper auth-form-card">
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+        {% if form.non_field_errors %}
+          <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-grid">
+          {% for field in form %}
+            <div class="form-group">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}<span class="field-errors">{{ error }}</span>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <a href="{% url 'signup' %}">Need an account? Sign up</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

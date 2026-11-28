@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <!-- SEO Basics -->
+  <title>{% block title %}Shivom Living Spaces | PG Accommodation in Bengaluru{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Shivom Living Spaces provides comfortable, connected, and convenient PG accommodation for students and young professionals in Bengaluru near Christ University Yeshwanthpur Campus.{% endblock %}">
+  <link rel="icon" type="image/png" sizes="128x128" href="{% static 'core/images/logo/shivom_favicon.png' %}?v=1">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Site Stylesheet -->
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=7">
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- =========================================================================
+       Site Navigation Bar
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container navbar">
+      
+      <!-- Brand Logo / Identity -->
+      <a href="{% url 'home' %}" class="nav-brand" aria-label="Shivom Living Spaces Home">
+        <img src="{% static 'core/images/logo/shivom_logo.svg' %}" 
+             alt="Shivom Living Spaces Logo" 
+             class="brand-logo-img" 
+             width="180" 
+             height="48"
+             onerror="this.style.display='none'; document.getElementById('brandTextFallback').style.display='flex';">
+        
+        <!-- Text Fallback if SVG/Image is loading or missing -->
+        <div id="brandTextFallback" class="brand-text-fallback" style="display: none;">
+          <span class="brand-title">SHIVOM</span>
+          <span class="brand-subtitle">Living Spaces</span>
+        </div>
+      </a>
+
+      <!-- Center and right sections are separated for predictable desktop layout -->
+      <div class="nav-drawer" id="navMenu">
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+          <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+          <a href="{% url 'rooms' %}" class="nav-link {% if request.resolver_match.url_name == 'rooms' %}active{% endif %}">Rooms</a>
+          <a href="{% url 'facilities' %}" class="nav-link {% if request.resolver_match.url_name == 'facilities' %}active{% endif %}">Facilities</a>
+          <a href="{% url 'food' %}" class="nav-link {% if request.resolver_match.url_name == 'food' %}active{% endif %}">Food</a>
+          <a href="{% url 'gallery' %}" class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Gallery</a>
+          <a href="{% url 'location' %}" class="nav-link {% if request.resolver_match.url_name == 'location' %}active{% endif %}">Location</a>
+          <a href="{% url 'contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+        </nav>
+
+        <div class="nav-right">
+          {% if user.is_authenticated %}
+            <details class="account-dropdown">
+              <summary class="account-trigger">
+                {% if user.profile.image %}
+                  <img src="{{ user.profile.image.url }}" alt="" class="nav-profile-image" onerror="this.onerror=null;this.src='{% static 'core/images/default-profile.svg' %}';">
+                {% else %}
+                  <img src="{% static 'core/images/default-profile.svg' %}" alt="" class="nav-profile-image">
+                {% endif %}
+                <span>Account</span>
+                <span class="account-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="account-menu">
+                <a href="{% url 'account' %}">My Account</a>
+                {% if user.is_staff %}
+                  <a href="{% url 'management_records' %}">Room Management</a>
+                {% endif %}
+                <form action="{% url 'logout' %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit">Logout</button>
+                </form>
+              </div>
+            </details>
+          {% else %}
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+            <a href="{% url 'signup' %}" class="nav-link">Signup</a>
+          {% endif %}
+
+          <div class="nav-actions">
+            <a href="{% url 'contact' %}#enquirySection" class="btn btn-secondary btn-sm btn-schedule">Schedule a Visit</a>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-sm">Enquire Now</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Django Flash Messages (For Feedback / Form Submissions)
+       ========================================================================= -->
+  {% if messages %}
+    <div class="container" style="padding-top: 16px;">
+      {% for message in messages %}
+        <div class="enquiry-alert alert-{{ message.tags|default:'success' }} show">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- =========================================================================
+       Main Content Block (Overridden by Child Templates)
+       ========================================================================= -->
+  <main id="mainContent">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- =========================================================================
+       Site Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Col 1: Brand & Identity -->
+        <div class="footer-brand">
+          <img src="{% static 'core/images/logo/shivom_logo.svg' %}" 
+               alt="Shivom Living Spaces Logo" 
+               class="brand-logo-img" 
+               style="height: 44px; filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.5));" 
+               width="170" 
+               height="44"
+               onerror="this.style.display='none';">
+          <p>
+            Shivom Living Spaces offers comfortable, connected and convenient PG accommodation 
+            for students and young professionals in Bengaluru, located near Christ University Yeshwanthpur Campus.
+          </p>
+          <div class="footer-academic-badge">
+            <strong>MSc Data Science Academic Project</strong>
+            Web Application &amp; Management Architecture Demonstration
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <div class="footer-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Shivom</a>
+            <a href="{% url 'rooms' %}">Room Options</a>
+            <a href="{% url 'facilities' %}">Confirmed Facilities</a>
+            <a href="{% url 'food' %}">Daily Food Overview</a>
+            <a href="{% url 'gallery' %}">Photo Gallery</a>
+            <a href="{% url 'location' %}">Location &amp; Map</a>
+          </div>
+        </div>
+
+        <!-- Col 3: Confirmed Highlights -->
+        <div class="footer-col">
+          <h4>Key Amenities</h4>
+          <div class="footer-links">
+            <a href="{% url 'facilities' %}">Healthy &amp; Hygienic Kitchen</a>
+            <a href="{% url 'facilities' %}">High-Speed Wi-Fi</a>
+            <a href="{% url 'facilities' %}">Gym &amp; Fitness</a>
+            <a href="{% url 'facilities' %}">Gaming Zone</a>
+            <a href="{% url 'facilities' %}">Washing Machines</a>
+            <a href="{% url 'facilities' %}">CCTV Security</a>
+            <a href="{% url 'facilities' %}">Free Transportation</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Location Info & CTA -->
+        <div class="footer-col">
+          <h4>Location</h4>
+          <p class="footer-address">
+            Shivom Living Spaces, Sangam Building, 194, Nelagadaranahalli Main Rd, opposite to Christ college Campus Road, Block II, HMT Layout, Bengaluru, Karnataka 560073, India.
+          </p>
+          <a class="footer-directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Get directions
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn-secondary btn-sm" style="width: 100%; text-align: center;">
+            Submit Enquiry
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Strip -->
+      <div class="footer-bottom">
+        <div>
+          &copy; {% now "Y" %} Shivom Living Spaces. All rights reserved.
+        </div>
+        <div>
+          Shivom Living Spaces &bull; Bengaluru, Karnataka 560073
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Script (Vanilla JS) -->
+  <script src="{% static 'core/js/main.js' %}?v=4"></script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

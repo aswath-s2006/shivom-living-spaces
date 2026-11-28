@@ -1,0 +1,78 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Photo Gallery | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Visual Tour</span>
+      <h1 class="section-title">Shivom Living Spaces Gallery</h1>
+      <p class="section-desc">
+        Explore the rooms, dining spaces, fitness facilities, and shared areas at Shivom Living Spaces.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/exterior.jpeg' %}" alt="Exterior of Shivom Living Spaces" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">Property Exterior</h2>
+        </div>
+      </article>
+
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/rooms.avif' %}" alt="Room accommodation at Shivom Living Spaces" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">Rooms &amp; Accommodation</h2>
+        </div>
+      </article>
+
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/kitchen-dining.webp' %}" alt="Kitchen and dining area" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">Kitchen &amp; Dining</h2>
+        </div>
+      </article>
+
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/gym.jpg' %}" alt="On-site gym area" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">On-Site Gym Area</h2>
+        </div>
+      </article>
+
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/gaming.jpg' %}" alt="Gaming zone" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">Gaming Zone</h2>
+        </div>
+      </article>
+
+      <article class="room-card gallery-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/gallery/common-laundry.webp' %}" alt="Common laundry area" width="640" height="400" loading="lazy">
+        </div>
+        <div class="room-card-body">
+          <h2 class="room-type-title">Common Areas &amp; Laundry</h2>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align: center; margin-top: 48px;">
+      <a href="{% url 'contact' %}" class="btn btn-secondary">Schedule a Property Visit</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

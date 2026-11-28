@@ -1,0 +1,74 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}About Us | Shivom Living Spaces - Bengaluru{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">About Shivom Living Spaces</span>
+      <h1 class="section-title">A Peaceful &amp; Connected Stay in Bengaluru</h1>
+      <p class="section-desc">
+        Providing comfortable PG accommodation tailored for students and young professionals near Christ University Yeshwanthpur Campus.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-content">
+        <h3>Comfort, Hygiene &amp; Academic Focus</h3>
+        <p>
+          Shivom Living Spaces is a dedicated paying guest (PG) accommodation in Bengaluru, Karnataka. 
+          Positioned within close reach of Christ University Yeshwanthpur Campus, we provide a peaceful living environment 
+          tailored to the needs of students and career-focused young professionals.
+        </p>
+        <p>
+          Our mission is to take the hassle out of student living. From furnished rooms and hygienic, nutritious daily meals 
+          to recreational amenities like our gym and gaming zone, we ensure you have everything needed to excel academically and live comfortably.
+        </p>
+
+        <div class="about-checklist">
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Prime Location:</strong> Walking/short commute distance from Christ University Yeshwanthpur</span>
+          </div>
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Wholesome Food:</strong> Hygienic kitchen preparing rotating daily meals</span>
+          </div>
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Full Facilities:</strong> High-speed Wi-Fi, laundry washing machines, RO water, and CCTV security</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="{% url 'rooms' %}" class="btn btn-primary btn-sm">Explore Room Sharing</a>
+          <a href="{% url 'contact' %}" class="btn btn-secondary btn-sm">Schedule a Visit</a>
+        </div>
+      </div>
+
+      <div class="about-info-box">
+        <div class="about-info-card">
+          <h4>Location Details</h4>
+          <p>Shivom Living Spaces, Sangam Building, 194, Nelagadaranahalli Main Rd, opposite to Christ college Campus Road, Block II, HMT Layout, Bengaluru, Karnataka 560073, India.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>Confirmed Living Amenities</h4>
+          <p>Furnished rooms, kitchen dining, gym, gaming zone, RO water, washing machines, refrigerator, microwave, oven, CCTV, and free transportation.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>Future PG Management</h4>
+          <p>Building towards an integrated resident portal with room bookings, maintenance tracking, and digital updates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

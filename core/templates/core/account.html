@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}My Account | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Account Information</span>
+      <h1 class="section-title">My Account</h1>
+      <p class="section-desc">Manage your profile details and photograph.</p>
+    </div>
+    <div class="enquiry-card-wrapper auth-form-card">
+      <div class="profile-layout">
+        <div class="profile-image-column">
+          {% if profile.image %}
+            <img id="profileImagePreview" src="{{ profile.image.url }}" data-original-src="{{ profile.image.url }}" data-default-src="{% static 'core/images/default-profile.svg' %}" alt="{{ user.get_full_name|default:user.username }} profile photo" class="profile-image" onerror="this.onerror=null;this.src=this.dataset.defaultSrc;">
+          {% else %}
+            <img id="profileImagePreview" src="{% static 'core/images/default-profile.svg' %}" data-original-src="{% static 'core/images/default-profile.svg' %}" data-default-src="{% static 'core/images/default-profile.svg' %}" alt="Default profile photo" class="profile-image">
+          {% endif %}
+        </div>
+        <div class="profile-details">
+          <div class="profile-information">
+            <p><span>Full name</span><strong>{{ user.get_full_name|default:user.username }}</strong></p>
+            <p><span>Username</span><strong>{{ user.username }}</strong></p>
+            <p><span>Email address</span><strong>{{ user.email|default:"Not provided" }}</strong></p>
+          </div>
+
+          <form method="post" enctype="multipart/form-data" class="profile-upload-form" id="profileUploadForm">
+            {% csrf_token %}
+            <label for="{{ profile_form.image.id_for_label }}" class="form-label">Upload or change profile image</label>
+            {{ profile_form.image }}
+            {% if profile_form.image.errors %}
+              <div class="field-errors" role="alert">{{ profile_form.image.errors|striptags }}</div>
+            {% endif %}
+            <span class="form-helper">JPG, JPEG, or PNG. Maximum file size: 5 MB.</span>
+            <button type="submit" class="btn btn-primary profile-update-button">Update Profile Image</button>
+          </form>
+
+          {% if profile.image %}
+            <form method="post" action="{% url 'remove_profile_image' %}" class="profile-remove-form">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-secondary profile-remove-button">Remove Profile Image</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

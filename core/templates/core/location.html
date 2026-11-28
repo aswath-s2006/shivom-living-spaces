@@ -1,0 +1,82 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Location &amp; Neighborhood | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Bengaluru Living</span>
+      <h1 class="section-title">Location &amp; Accessibility</h1>
+      <p class="section-desc">
+        Find Shivom Living Spaces at its complete Bengaluru street address below.
+      </p>
+    </div>
+
+    <div class="location-grid">
+      
+      <!-- Left: Location Details -->
+      <div class="location-details-card">
+        <h2 class="location-title">Shivom Living Spaces</h2>
+        
+        <div class="location-address-box">
+          <strong>Address</strong>
+          <span class="location-address">Shivom Living Spaces, Sangam Building, 194, Nelagadaranahalli Main Rd, opposite to Christ college Campus Road, Block II, HMT Layout, Bengaluru, Karnataka 560073, India.</span>
+        </div>
+
+        <div class="location-points">
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <div>
+              <strong>Christ University Proximity:</strong><br>
+              Direct, short commute to the Yeshwanthpur Campus — ideal for MSc and undergraduate students.
+            </div>
+          </div>
+
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <div>
+              <strong>Free Transportation:</strong><br>
+              Shivom Living Spaces provides scheduled commute assistance to key local destinations.
+            </div>
+          </div>
+
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <div>
+              <strong>Local Amenities:</strong><br>
+              Walking access to daily convenience stores, pharmacies, study cafes, and bus lines.
+            </div>
+          </div>
+        </div>
+
+        <div class="location-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get Directions</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View Larger Map</a>
+          <a href="{% url 'contact' %}" class="btn btn-primary btn-sm">Schedule a Visit</a>
+          <a href="{% url 'contact' %}#enquirySection" class="btn btn-outline btn-sm">Submit Enquiry</a>
+        </div>
+      </div>
+
+      <div class="location-map-card">
+        <iframe
+          class="location-map-frame"
+          src="https://www.google.com/maps?q=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India&amp;output=embed"
+          title="Map showing Shivom Living Spaces, Sangam Building, Bengaluru"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

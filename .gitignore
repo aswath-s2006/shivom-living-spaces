@@ -1,0 +1,25 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Uploaded media
+media/
+
+# IDE
+.vscode/
+
+# Logs
+*.log

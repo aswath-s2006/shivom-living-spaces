@@ -1,0 +1,719 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Shivom Living Spaces | PG Accommodation in Bengaluru{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================================
+     1. HERO SECTION
+     ========================================================================= -->
+<section class="hero-section" id="heroSection">
+  <div class="container hero-grid">
+    
+    <!-- Hero Copy -->
+    <div class="hero-content">
+      <div class="hero-location-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Bengaluru &bull; Near Christ University Yeshwanthpur</span>
+      </div>
+
+      <h1 class="hero-title">
+        Welcome to <span class="brand-highlight">Shivom Living Spaces</span>
+      </h1>
+
+      <p class="hero-text">
+        Comfortable, connected and convenient living in Bengaluru.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="{% url 'rooms' %}" class="btn btn-primary">
+          Explore Rooms
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="{% url 'contact' %}#enquirySection" class="btn btn-secondary">
+          Enquire Now
+        </a>
+        <a href="{% url 'facilities' %}" class="btn btn-outline">
+          View Facilities
+        </a>
+      </div>
+
+      <!-- Confirmed Quick Highlights Strip -->
+      <div class="hero-highlights-strip">
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> Furnished Rooms
+        </div>
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> Daily Food Menu
+        </div>
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> High-Speed Wi-Fi
+        </div>
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> Gym &amp; Gaming
+        </div>
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> CCTV Security
+        </div>
+        <div class="hero-highlight-item">
+          <span class="bullet">&bull;</span> Free Transportation
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Visual / Replaceable Image Card -->
+    <div class="hero-visual-card">
+      <div class="hero-image-wrapper">
+      <img src="{% static 'core/images/pg-hero-bedroom.jpg' %}"
+           alt="Modern furnished student bedroom at Shivom Living Spaces"
+           width="1600"
+           height="1067"
+           loading="eager"
+           onerror="this.onerror=null;this.src='{% static 'core/images/rooms/room-double.svg' %}';">
+      <div class="hero-image-badge">
+        <strong>Shivom Living Spaces</strong>
+        <span>Comfortable student accommodation &bull; Bengaluru</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================================
+     2. VALUE PROPOSITION SECTION ("More Than Just a Place to Stay")
+     ========================================================================= -->
+<section class="section" id="valuePropSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why Choose Shivom</span>
+      <h2 class="section-title">More Than Just a Place to Stay</h2>
+      <p class="section-desc">
+        Designed for students and young professionals who value a peaceful environment, 
+        wholesome daily food, and modern lifestyle amenities.
+      </p>
+    </div>
+
+    <div class="value-prop-grid">
+      <!-- Card 1 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">Furnished Rooms</h3>
+        <p class="value-card-text">
+          Comfortable living spaces equipped with high-end amenities, proper beds, and quiet ambiance for study and rest.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">Healthy &amp; Hygienic Food</h3>
+        <p class="value-card-text">
+          Wholesome daily meals prepared in a clean kitchen with varieties in the daily food menu to keep you energized.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">High-Speed Wi-Fi</h3>
+        <p class="value-card-text">
+          Seamless internet connectivity across the premises for uninterrupted coursework, project research, and streaming.
+        </p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">Gym &amp; Gaming Zone</h3>
+        <p class="value-card-text">
+          Dedicated fitness equipment and an entertainment gaming zone to unwind, relax, and stay healthy after long academic hours.
+        </p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">24/7 CCTV Security</h3>
+        <p class="value-card-text">
+          Round-the-clock surveillance and safe premises ensuring complete security and peaceful living for residents.
+        </p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="value-card">
+        <div class="value-icon-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </div>
+        <h3 class="value-card-title">Free Transportation</h3>
+        <p class="value-card-text">
+          Hassle-free commute assistance supporting residents traveling to nearby educational institutes and central points.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     3. ABOUT SHIVOM SECTION
+     ========================================================================= -->
+<section class="section section-subtle" id="aboutSection">
+  <div class="container">
+    <div class="about-grid">
+      
+      <div class="about-content">
+        <span class="section-tag">About Shivom</span>
+        <h3>Purpose-Built PG Living for Students &amp; Young Professionals</h3>
+        <p>
+          Shivom Living Spaces provides premium, student-friendly PG accommodation in Bengaluru, 
+          situated conveniently near Christ University Yeshwanthpur Campus.
+        </p>
+        <p>
+          We focus on what matters most to residents living away from home: a peaceful ambience, 
+          healthy and hygienic dining, round-the-clock security, and essential modern appliances that make daily life effortless.
+        </p>
+
+        <div class="about-checklist">
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>Close proximity to Christ University Yeshwanthpur Campus</span>
+          </div>
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>Furnished rooms with beds, storage, and study convenience</span>
+          </div>
+          <div class="about-check-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span>Complete lifestyle amenities: Gym, Gaming Zone, and Free Transportation</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <a href="{% url 'about' %}" class="btn btn-outline btn-sm">Read Full Story</a>
+        </div>
+      </div>
+
+      <!-- About Information Highlights Box -->
+      <div class="about-info-box">
+        <div class="about-info-card">
+          <h4>Target Community</h4>
+          <p>MSc students, undergraduates, researchers, and early-career working professionals.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>Core Environment</h4>
+          <p>Peaceful, respectful ambiance prioritizing focus, academic success, and hygienic living.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>Location Advantage</h4>
+          <p>Bengaluru, Karnataka &bull; Strategic access to educational centers and public transit.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     4. ROOMS SECTION (Dynamic Structure Preview)
+     ========================================================================= -->
+<section class="section" id="roomsSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Accommodation Options</span>
+      <h2 class="section-title">Explore Our Rooms</h2>
+      <p class="section-desc">
+        Choose from single or shared furnished accommodations. 
+        All rooms feature high-end amenities and clean living standards.
+      </p>
+    </div>
+
+    <div class="rooms-grid">
+      
+      <!-- Room 1: Single Sharing -->
+      <div class="room-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/facilities/Single-sharing.png' %}" 
+               alt="Single Sharing Room Preview" 
+               width="380" 
+               height="240"
+               loading="lazy">
+          <span class="room-status-badge status-available">Available</span>
+        </div>
+        <div class="room-card-body">
+          <h3 class="room-type-title">Single Sharing Room</h3>
+          <p class="room-sharing-sub">Private room with dedicated bed and study setup</p>
+          
+          <div class="room-price-box">
+            <div>
+              <span class="room-price-value">&#8377;17,000</span>
+              <span class="room-price-period">/ month</span>
+            </div>
+          </div>
+
+          <div class="room-amenities-tags">
+            <span class="amenity-tag">Furnished Bed</span>
+            <span class="amenity-tag">High-Speed Wi-Fi</span>
+            <span class="amenity-tag">Daily Food</span>
+            <span class="amenity-tag">RO Water</span>
+          </div>
+
+          <div class="room-card-action">
+            <a href="{% url 'contact' %}?room=single#enquirySection" class="btn btn-primary btn-sm" style="width: 100%;">
+              Enquire for Single Room
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2: Double Sharing -->
+      <div class="room-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/facilities/Double-Sharing.png' %}" 
+               alt="Double Sharing Room Preview" 
+               width="380" 
+               height="240"
+               loading="lazy">
+          <span class="room-status-badge status-limited">Limited</span>
+        </div>
+        <div class="room-card-body">
+          <h3 class="room-type-title">Double Sharing Room</h3>
+          <p class="room-sharing-sub">Two residents sharing with twin individual beds</p>
+          
+          <div class="room-price-box">
+            <div>
+              <span class="room-price-value">&#8377;14,000</span>
+              <span class="room-price-period">/ month</span>
+            </div>
+          </div>
+
+          <div class="room-amenities-tags">
+            <span class="amenity-tag">Twin Beds</span>
+            <span class="amenity-tag">High-Speed Wi-Fi</span>
+            <span class="amenity-tag">Daily Food</span>
+            <span class="amenity-tag">Laundry Access</span>
+          </div>
+
+          <div class="room-card-action">
+            <a href="{% url 'contact' %}?room=double#enquirySection" class="btn btn-primary btn-sm" style="width: 100%;">
+              Enquire for Double Room
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3: Triple Sharing -->
+      <div class="room-card">
+        <div class="room-image-wrap">
+          <img src="{% static 'core/images/facilities/Triple-Sharing.png' %}" 
+               alt="Triple Sharing Room" 
+               width="380" 
+               height="240"
+               loading="lazy">
+          <span class="room-status-badge status-available">Available</span>
+        </div>
+        <div class="room-card-body">
+          <h3 class="room-type-title">Triple Sharing Room</h3>
+          <p class="room-sharing-sub">Three residents share one room, with an individual bed for each resident.</p>
+          
+          <div class="room-price-box">
+            <div>
+              {% if triple_room_price %}
+                <span class="room-price-value">From &#8377;{{ triple_room_price }}</span>
+                <span class="room-price-period">/ month</span>
+              {% else %}
+                <span class="room-price-value">Contact for pricing</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="room-amenities-tags">
+            <span class="amenity-tag">3 Beds</span>
+            <span class="amenity-tag">High-Speed Wi-Fi</span>
+            <span class="amenity-tag">Daily Food</span>
+            <span class="amenity-tag">Gym Access</span>
+          </div>
+
+          <div class="room-card-action">
+            <a href="{% url 'contact' %}?room=triple#enquirySection" class="btn btn-primary btn-sm" style="width: 100%;">
+              Enquire for Triple Room
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 36px;">
+      <a href="{% url 'rooms' %}" class="btn btn-outline">
+        View All Room Details &amp; Policies
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================================
+     5. FACILITIES SECTION (13 Confirmed Reference Amenities)
+     ========================================================================= -->
+<section class="section section-subtle" id="facilitiesSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Confirmed Amenities</span>
+      <h2 class="section-title">Living Facilities at Shivom</h2>
+      <p class="section-desc">
+        Every amenity below is confirmed directly from the official Shivom Living Spaces reference board.
+      </p>
+    </div>
+
+    <div class="facilities-grid">
+      
+      <!-- 1. Furnished Rooms -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <h3 class="facility-title">1. Furnished Rooms</h3>
+        <p class="facility-desc">High-end amenities, comfortable bedding, and dedicated storage for each resident.</p>
+      </div>
+
+      <!-- 2. Healthy & Hygienic Kitchen -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <h3 class="facility-title">2. Healthy &amp; Hygienic Kitchen</h3>
+        <p class="facility-desc">Maintained to high cleanliness standards with quality food preparation practices.</p>
+      </div>
+
+      <!-- 3. Daily Food Menu -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+        </div>
+        <h3 class="facility-title">3. Variety of Daily Food Menu</h3>
+        <p class="facility-desc">Rotational meal options providing balanced nutrition and varied tastes every day.</p>
+      </div>
+
+      <!-- 4. Gym -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h4m8 0h4M6 6v4m12-4v4M8 12h8m-8-2v4m8-4v4" />
+          </svg>
+        </div>
+        <h3 class="facility-title">4. On-Site Gym</h3>
+        <p class="facility-desc">Workout equipment available on premises to maintain daily fitness and health.</p>
+      </div>
+
+      <!-- 5. Gaming Zone -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          </svg>
+        </div>
+        <h3 class="facility-title">5. Gaming Zone</h3>
+        <p class="facility-desc">Dedicated indoor entertainment space for residents to relax and socialize.</p>
+      </div>
+
+      <!-- 6. RO Water -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <h3 class="facility-title">6. RO Purified Water</h3>
+        <p class="facility-desc">Continuous supply of safe, clean, and purified drinking water across floors.</p>
+      </div>
+
+      <!-- 7. High-Speed Wi-Fi -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+          </svg>
+        </div>
+        <h3 class="facility-title">7. High-Speed Wi-Fi</h3>
+        <p class="facility-desc">High-bandwidth broadband connection for online classes, submissions, and work.</p>
+      </div>
+
+      <!-- 8. Washing Machines -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2H6a2 2 0 00-2 2zm8 8a3 3 0 100-6 3 3 0 000 6z" />
+          </svg>
+        </div>
+        <h3 class="facility-title">8. Washing Machines</h3>
+        <p class="facility-desc">Convenient automatic laundry washing machines available for resident use.</p>
+      </div>
+
+      <!-- 9. Refrigerator -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 10h14M9 5v2M9 14v4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="facility-title">9. Refrigerator</h3>
+        <p class="facility-desc">Refrigeration facility for storing food items, milk, and perishable beverages.</p>
+      </div>
+
+      <!-- 10. Microwave -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="6" y="8" width="9" height="8" rx="1" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="9" r="1"/>
+            <circle cx="18" cy="14" r="1"/>
+          </svg>
+        </div>
+        <h3 class="facility-title">10. Microwave</h3>
+        <p class="facility-desc">Quick meal reheating capability available for late-night academic sessions.</p>
+      </div>
+
+      <!-- 11. Oven -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="7" cy="8" r="1.5"/>
+            <circle cx="12" cy="8" r="1.5"/>
+            <circle cx="17" cy="8" r="1.5"/>
+            <rect x="6" y="12" width="12" height="6" rx="1"/>
+          </svg>
+        </div>
+        <h3 class="facility-title">11. Oven</h3>
+        <p class="facility-desc">Baking and cooking appliance available within the common dining infrastructure.</p>
+      </div>
+
+      <!-- 12. CCTV Security -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="facility-title">12. CCTV / Security</h3>
+        <p class="facility-desc">Continuous video surveillance at entry, exits, and common corridors.</p>
+      </div>
+
+      <!-- 13. Free Transportation -->
+      <div class="facility-card">
+        <div class="facility-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+          </svg>
+        </div>
+        <h3 class="facility-title">13. Free Transportation</h3>
+        <p class="facility-desc">Commute transit convenience provided for residents to key study destinations.</p>
+      </div>
+
+    </div>
+
+    <p class="facilities-confirmed-notice">
+      All 13 facilities are sourced from the verified Shivom Living Spaces reference board.
+    </p>
+
+  </div>
+</section>
+
+<!-- =========================================================================
+     6. FOOD SECTION PREVIEW ("Varieties of Daily Food Menu")
+     ========================================================================= -->
+<section class="section" id="foodSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Dining &amp; Kitchen</span>
+      <h2 class="section-title">Food at Shivom Living Spaces</h2>
+      <p class="section-desc">
+        Explore photos from our Breakfast, Lunch, Snacks, and Dinner offerings.
+      </p>
+    </div>
+
+    <div class="food-slots-grid">
+      
+      <!-- Breakfast -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="food-slot-title">Breakfast</h3>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Breakfast.png' %}" alt="Breakfast" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Lunch -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="food-slot-title">Lunch</h3>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Lunch.png' %}" alt="Lunch" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Snacks -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="food-slot-title">Snacks</h3>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Snacks.png' %}" alt="Snacks" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Dinner -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </div>
+          <h3 class="food-slot-title">Dinner</h3>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Dinner.png' %}" alt="Dinner" width="640" height="400" loading="lazy">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================================
+     7. LOCATION SECTION
+     ========================================================================= -->
+<section class="section section-subtle" id="locationSection">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Convenient Neighborhood</span>
+      <h2 class="section-title">Location &amp; Connectivity</h2>
+      <p class="section-desc">
+        Ideally situated in Bengaluru for easy academic commute and student lifestyle essentials.
+      </p>
+    </div>
+
+    <div class="location-grid">
+      
+      <div class="location-details-card">
+        <h3 class="location-title">Shivom Living Spaces</h3>
+        
+        <div class="location-address-box">
+          <strong>Full Address</strong>
+          <span class="location-address">Shivom Living Spaces, Sangam Building, 194, Nelagadaranahalli Main Rd, opposite to Christ college Campus Road, Block II, HMT Layout, Bengaluru, Karnataka 560073, India.</span>
+        </div>
+
+        <div class="location-points">
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Campus Access:</strong> Minutes from Christ University Yeshwanthpur Campus</span>
+          </div>
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Transportation:</strong> Free transportation provided by Shivom Living Spaces</span>
+          </div>
+          <div class="location-point-item">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <span><strong>Convenience:</strong> Surrounded by supermarkets, study cafes, and pharmacies</span>
+          </div>
+        </div>
+
+        <div class="location-actions">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Get Directions</a>
+          <a href="{% url 'location' %}" class="btn btn-outline btn-sm">View Location Page</a>
+        </div>
+      </div>
+
+      <div class="location-map-card">
+        <iframe
+          class="location-map-frame"
+          src="https://www.google.com/maps?q=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India&amp;output=embed"
+          title="Map showing Shivom Living Spaces, Sangam Building, Bengaluru"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+        <a class="location-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Shivom%20Living%20Spaces%2C%20Sangam%20Building%2C%20194%2C%20Nelagadaranahalli%20Main%20Rd%2C%20opposite%20to%20Christ%20college%20Campus%20Road%2C%20Block%20II%2C%20HMT%20Layout%2C%20Bengaluru%2C%20Karnataka%20560073%2C%20India" target="_blank" rel="noopener">View Larger Map</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     8. ENQUIRY CALL TO ACTION
+     ========================================================================= -->
+<section class="section" id="enquirySection">
+  <div class="container">
+    <div class="enquiry-card-wrapper home-enquiry-cta">
+      <span class="section-tag">Get in Touch</span>
+      <h2 class="section-title">Have a question or need a room?</h2>
+      <p class="section-desc">
+        Use our single enquiry form for room bookings, facilities, and general questions.
+      </p>
+      <a href="{% url 'contact' %}#enquirySection" class="btn btn-primary">Open Enquiry Form</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

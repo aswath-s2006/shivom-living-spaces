@@ -1,0 +1,22 @@
+{% extends "core/base.html" %}
+
+{% block title %}Management Dashboard | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Staff Area</span>
+      <h1 class="section-title">Management Dashboard</h1>
+      <p class="section-desc">Manage room records using the existing room database.</p>
+    </div>
+    <div class="enquiry-card-wrapper">
+      <p><strong>Total rooms:</strong> {{ room_count }}</p>
+      <div class="management-actions" style="margin-top: 20px;">
+        <a href="{% url 'management_records' %}" class="btn btn-primary">View Rooms</a>
+        <a href="{% url 'room_add' %}" class="btn btn-secondary">Add Room</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

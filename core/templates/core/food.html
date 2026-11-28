@@ -1,0 +1,94 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Daily Food Menu &amp; Dining | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Dining &amp; Kitchen</span>
+      <h1 class="section-title">Food at Shivom Living Spaces</h1>
+      <p class="section-desc">
+        A look at the food served at Shivom Living Spaces.
+      </p>
+    </div>
+
+    <div class="food-slots-grid">
+      
+      <!-- Breakfast Slot -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h2 class="food-slot-title">Breakfast</h2>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Breakfast.png' %}" alt="Breakfast" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Lunch Slot -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 class="food-slot-title">Lunch</h2>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Lunch.png' %}" alt="Lunch" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Snacks Slot -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 class="food-slot-title">Evening Snacks</h2>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Snacks.png' %}" alt="Snacks" width="640" height="400" loading="lazy">
+      </div>
+
+      <!-- Dinner Slot -->
+      <div class="food-slot-card">
+        <div class="food-slot-header">
+          <div class="food-slot-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </div>
+          <h2 class="food-slot-title">Dinner</h2>
+        </div>
+        <img class="food-slot-image" src="{% static 'core/images/food/Dinner.png' %}" alt="Dinner" width="640" height="400" loading="lazy">
+      </div>
+
+    </div>
+
+    <!-- Kitchen Amenities Highlight -->
+    <div class="about-info-box" style="margin-top: 36px;">
+      <h3 style="color: var(--color-primary-dark); margin-bottom: 16px;">Kitchen &amp; Dining Highlights</h3>
+      <div class="value-prop-grid">
+        <div class="about-info-card">
+          <h4>Healthy &amp; Hygienic Kitchen</h4>
+          <p>Strict cleaning standards and food safety protocols.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>RO Purified Drinking Water</h4>
+          <p>Continuous access to safe filtered drinking water.</p>
+        </div>
+        <div class="about-info-card">
+          <h4>Appliance Availability</h4>
+          <p>Refrigerator, microwave, and oven available for resident convenience.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

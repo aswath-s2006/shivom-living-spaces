@@ -1,0 +1,83 @@
+{% extends "core/base.html" %}
+
+{% block title %}Manage Rooms | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Staff Area</span>
+      <h1 class="section-title">Room Records</h1>
+      <p class="section-desc">Add, review, update, and remove room records.</p>
+    </div>
+    <div class="management-actions" style="margin-bottom: 20px;">
+      <a href="{% url 'management_dashboard' %}" class="btn btn-secondary">Dashboard</a>
+      <a href="{% url 'room_add' %}" class="btn btn-primary">Add Room</a>
+    </div>
+    {% if rooms %}
+      <div class="management-table-wrapper">
+        <table class="management-table">
+          <thead>
+            <tr>
+              <th>Room</th>
+              <th>Room type</th>
+              <th>Sharing</th>
+              <th>Price</th>
+              <th>Beds available</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for room in rooms %}
+              <tr>
+                <td>{{ room.room_number }}</td>
+                <td>{{ room.room_type }}</td>
+                <td>{{ room.sharing_type }}</td>
+                <td>{{ room.price }}</td>
+                <td>{{ room.available_beds }} / {{ room.total_beds }}</td>
+                <td>{% if room.is_available %}Available{% else %}Unavailable{% endif %}</td>
+                <td>
+                  <div class="management-actions">
+                    <a href="{% url 'room_edit' room.id %}" class="btn btn-secondary btn-sm">Edit</a>
+                    <a href="{% url 'room_delete' room.id %}" class="btn btn-outline btn-sm">Delete</a>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="enquiry-card-wrapper">
+        <p>No room records have been added yet.</p>
+      </div>
+    {% endif %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination-nav" aria-label="Room management pagination">
+        {% if page_obj.has_previous %}
+          <a class="pagination-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% else %}
+          <span class="pagination-link disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+
+        {% for number in page_obj.paginator.page_range %}
+          {% if page_obj.number == number %}
+            <span class="pagination-link active" aria-current="page">{{ number }}</span>
+          {% else %}
+            <a class="pagination-link" href="?page={{ number }}">{{ number }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a class="pagination-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+        {% else %}
+          <span class="pagination-link disabled" aria-disabled="true">Next</span>
+        {% endif %}
+      </nav>
+      <p class="pagination-status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Rooms &amp; Sharing Options | Shivom Living Spaces{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Furnished Accommodations</span>
+      <h1 class="section-title">Rooms at Shivom Living Spaces</h1>
+      <p class="section-desc">
+        Select the sharing configuration that fits your lifestyle. 
+        Each room is fully furnished with beds, storage, and access to all confirmed facilities.
+      </p>
+    </div>
+
+    <!-- Pricing Policy Note -->
+    <div class="food-notice-banner" style="margin-bottom: 40px;">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div>
+        <strong>Monthly rates:</strong> Prices are shown on each room listing. Please submit an enquiry for current bed availability and deposit details.
+      </div>
+    </div>
+
+    {% if rooms %}
+      <div class="rooms-grid">
+        {% for room in rooms %}
+          <div class="room-card">
+            <div class="room-image-wrap">
+              {% if room.image %}
+                <img src="{{ room.image.url }}" alt="{{ room.room_type }}" width="380" height="240" loading="lazy">
+              {% elif room.sharing_type|lower == "single" %}
+                <img src="{% static 'core/images/facilities/Single-sharing.png' %}" alt="{{ room.room_type }}" width="380" height="240" loading="lazy">
+              {% elif room.sharing_type|lower == "double" %}
+                <img src="{% static 'core/images/facilities/Double-Sharing.png' %}" alt="{{ room.room_type }}" width="380" height="240" loading="lazy">
+              {% elif room.sharing_type|lower == "triple" %}
+                <img src="{% static 'core/images/facilities/Triple-Sharing.png' %}" alt="{{ room.room_type }}" width="380" height="240" loading="lazy">
+              {% else %}
+                <img src="{% static 'core/images/rooms/room-double.svg' %}" alt="{{ room.room_type }}" width="380" height="240" loading="lazy">
+              {% endif %}
+              <span class="room-status-badge {% if room.available_beds %}status-available{% else %}status-limited{% endif %}">
+                {% if room.available_beds %}Available{% else %}No Beds Available{% endif %}
+              </span>
+            </div>
+            <div class="room-card-body">
+              <h2 class="room-type-title">{{ room.room_type }}</h2>
+              <p class="room-sharing-sub">Room {{ room.room_number }} &bull; {{ room.sharing_type }}</p>
+              <div class="room-price-box">
+                <div>
+                  <span class="room-price-value">&#8377;{{ room.price|floatformat:0 }}</span>
+                  <span class="room-price-period">/ month</span>
+                </div>
+              </div>
+              <p style="font-size:0.875rem;color:var(--color-text-muted);margin-bottom:14px;">
+                {{ room.description|default:"Furnished accommodation with access to confirmed community facilities." }}
+              </p>
+              <div class="room-amenities-tags">
+                <span class="amenity-tag">{{ room.available_beds }} beds available</span>
+                <span class="amenity-tag">{{ room.total_beds }} total beds</span>
+              </div>
+              <div class="room-card-action">
+                <a href="{% url 'contact' %}?room={{ room.sharing_type|slugify }}#enquirySection" class="btn btn-primary btn-sm" style="width:100%;">
+                  Enquire About Room
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="enquiry-card-wrapper">
+        <p>No rooms are currently available.</p>
+      </div>
+    {% endif %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination-nav" aria-label="Room listing pagination">
+        {% if page_obj.has_previous %}
+          <a class="pagination-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% else %}
+          <span class="pagination-link disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+
+        {% for number in page_obj.paginator.page_range %}
+          {% if page_obj.number == number %}
+            <span class="pagination-link active" aria-current="page">{{ number }}</span>
+          {% else %}
+            <a class="pagination-link" href="?page={{ number }}">{{ number }}</a>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <a class="pagination-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+        {% else %}
+          <span class="pagination-link disabled" aria-disabled="true">Next</span>
+        {% endif %}
+      </nav>
+      <p class="pagination-status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

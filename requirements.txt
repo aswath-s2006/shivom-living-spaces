@@ -1,0 +1,3 @@
+# Shivom Living Spaces - Dependencies
+Django>=5.1,<7.0
+Pillow>=10.0
